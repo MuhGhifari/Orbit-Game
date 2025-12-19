@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Orbit - Maroon Labkom</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/p5.js/1.4.0/p5.js"></script>
+    <style>
+        body { margin: 0; display: flex; background: #050812; font-family: 'Segoe UI', sans-serif; color: white; overflow: hidden; user-select: none; }
+        #ui { width: 280px; padding: 20px; background: rgba(10, 15, 25, 0.98); border-right: 2px solid #222; z-index: 10; height: 100vh; overflow-y: auto; box-sizing: border-box; }
+        h2 { font-size: 1.1rem; color: #00ffcc; letter-spacing: 2px; margin-bottom: 20px; text-align: center; border-bottom: 1px solid #333; padding-bottom: 10px; }
+        .btn { display: block; width: 100%; margin: 8px 0; padding: 12px; cursor: pointer; background: #2a2f3e; color: white; border: none; border-radius: 5px; font-weight: bold; transition: 0.2s; }
+        .btn:hover { background: #3d445a; }
+        .active { background: #007bff !important; box-shadow: 0 0 10px rgba(0,123,255,0.5); }
+        .slider-group { margin: 20px 0; }
+        label { font-size: 11px; color: #aaa; display: block; margin-bottom: 8px; text-transform: uppercase; }
+        span.val { color: #00ffcc; float: right; font-weight: bold; }
+        input[type=range] { width: 100%; cursor: pointer; accent-color: #007bff; }
+        .color-picker { display: flex; flex-wrap: wrap; gap: 8px; margin: 15px 0; justify-content: center; }
+        .swatch { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: 0.2s; }
+        .swatch.selected { border-color: white; transform: scale(1.2); }
+        hr { border: 0; border-top: 1px solid #333; margin: 20px 0; }
+    </style>
+</head>
+<body>
+    <div id="ui">
+        <h2>ORBIT SIMULATION</h2>
+        <label>Object Color</label>
+        <div class="color-picker" id="picker"></div>
+        <label>Object Type</label>
+        <button class="btn active" id="mode-PLANET" onclick="setMode('PLANET')">Planet (Sling)</button>
+        <button class="btn" id="mode-SUN" onclick="setMode('SUN')">Sun (Static)</button>
+        <button class="btn" id="mode-BH" onclick="setMode('BH')">Black Hole</button>
+        <div class="slider-group">
+            <label>Radius: <span id="sizeVal" class="val">15</span></label>
+            <input type="range" id="sizeSlider" min="5" max="80" value="15" oninput="document.getElementById('sizeVal').innerText=this.value">
+        </div>
+        <div class="slider-group">
+            <label>Mass (Gravity): <span id="massVal" class="val">100</span></label>
+            <input type="range" id="massSlider" min="0" max="2000" value="100" oninput="document.getElementById('massVal').innerText=this.value">
+        </div>
+        <button class="btn" id="collisionBtn" onclick="toggleCollision()">Collisions: ON</button>
+        <hr>
+        <button class="btn" onclick="loadSolarSystem()">Load Solar System</button>
+        <button class="btn" onclick="resetCanvas()" style="background:#622">Clear All</button>
+    </div>
+    <script src="sketch.js"></script>
+</body>
+</html>
